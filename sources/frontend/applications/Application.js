@@ -14,7 +14,7 @@ import {
     WebGLRenderer
 } from 'three-full'
 
-class TApplication {
+class Application {
 
     constructor( {
         camera = {},
@@ -327,4 +327,4 @@ class TApplication {
     onAfterRender( renderer, scene, camera ) {}
 }
 
-export { TApplication }
+export { Application }

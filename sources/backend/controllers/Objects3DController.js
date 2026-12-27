@@ -14,7 +14,7 @@ import {
     isNotDefined
 }                              from '@itee/validators'
 
-class TObjects3DController extends TMongooseController {
+class Objects3DController extends TMongooseController {
 
     constructor( parameters = {} ) {
         super( parameters )
@@ -386,4 +386,4 @@ class TObjects3DController extends TMongooseController {
 
 }
 
-export { TObjects3DController }
+export { Objects3DController }

@@ -14,7 +14,7 @@ import {
     TMongoDBPlugin,
     TMongooseController
 }                                    from '@itee/mongodb'
-import { TObjects3DController }      from './controllers/TObjects3DController.js'
+import { Objects3DController }      from './controllers/Objects3DController.js'
 import { ColladaToThree }            from './converters/ColladaToThree.js'
 import { DbfToThree }                from './converters/DbfToThree.js'
 import { FbxToThree }                from './converters/FbxToThree.js'
@@ -394,11 +394,11 @@ function registerPlugin( parameters ) {
         .addSchema( DepthTexture )
         .addSchema( Texture )
         .addSchema( VideoTexture )
-        .addController( TObjects3DController )
+        .addController( Objects3DController )
         .addDescriptor( {
             route:      '/objects',
             controller: {
-                name:    'TObjects3DController',
+                name:    'Objects3DController',
                 options: {
                     schemaName: 'Objects3D'
                 },
@@ -786,11 +786,11 @@ export { registerPlugin }
  .addSchema( DepthTexture )
  .addSchema( Texture )
  .addSchema( VideoTexture )
- .addController( TObjects3DController )
+ .addController( Objects3DController )
  .addDescriptor( {
  route:      '/objects',
  controller: {
- name:    'TObjects3DController',
+ name:    'Objects3DController',
  options: {
  schemaName: 'Objects3D'
  },
