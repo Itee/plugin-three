@@ -1,8 +1,8 @@
 /**
- * ┳      ┏┓┓    •     ┓           ┏┓ ┏┓ ┏┓      ┏┓ ┳┳┓   ┓  ┓  
- * ┃╋┏┓┏┓ ┃┃┃┓┏┏┓┓┏┓━━╋┣┓┏┓┏┓┏┓  ┓┏ ┫ ┃┫ ┃┫  ━━  ┣ ┏┃┃┃┏┓┏┫┓┏┃┏┓
- * ┻┗┗ ┗ •┣┛┗┗┻┗┫┗┛┗  ┗┛┗┛ ┗ ┗   ┗┛┗┛•┗┛•┗┛      ┗┛┛┛ ┗┗┛┗┻┗┻┗┗ 
- *              ┛                                               
+ * ┳      ┏┓┓    •     ┓           ┏┓ ┏┓ ┓      ┏┓ ┳┳┓   ┓  ┓  
+ * ┃╋┏┓┏┓ ┃┃┃┓┏┏┓┓┏┓━━╋┣┓┏┓┏┓┏┓  ┓┏ ┫ ┃┫ ┃  ━━  ┣ ┏┃┃┃┏┓┏┫┓┏┃┏┓
+ * ┻┗┗ ┗ •┣┛┗┗┻┗┫┗┛┗  ┗┛┗┛ ┗ ┗   ┗┛┗┛•┗┛•┻      ┗┛┛┛ ┗┗┛┗┻┗┻┗┗ 
+ *              ┛                                              
  * @desc    This itee plugin allow to use three js content from end to end in an itee client-server-database architecture
  * @author  [Itee (Tristan Valcke)]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses}
@@ -27,7 +27,7 @@ import { BSON_DATA_OBJECT, BSON_DATA_ARRAY } from 'bson';
  */
 
 
-class TObjects3DController extends TMongooseController {
+class Objects3DController extends TMongooseController {
 
     constructor( parameters = {} ) {
         super( parameters );
@@ -16108,11 +16108,11 @@ function registerPlugin( parameters ) {
         .addSchema( DepthTextureExports.DepthTexture )
         .addSchema( TextureExports.Texture )
         .addSchema( VideoTextureExports.VideoTexture )
-        .addController( TObjects3DController )
+        .addController( Objects3DController )
         .addDescriptor( {
             route:      '/objects',
             controller: {
-                name:    'TObjects3DController',
+                name:    'Objects3DController',
                 options: {
                     schemaName: 'Objects3D'
                 },
@@ -16498,11 +16498,11 @@ function registerPlugin( parameters ) {
  .addSchema( DepthTexture )
  .addSchema( Texture )
  .addSchema( VideoTexture )
- .addController( TObjects3DController )
+ .addController( Objects3DController )
  .addDescriptor( {
  route:      '/objects',
  controller: {
- name:    'TObjects3DController',
+ name:    'Objects3DController',
  options: {
  schemaName: 'Objects3D'
  },
