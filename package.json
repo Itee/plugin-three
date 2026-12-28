@@ -20,9 +20,20 @@
     "url": "git+https://github.com/Itee/plugin-three.git"
   },
   "type": "module",
-  "main": "builds/plugin-three.cjs.js",
-  "module": "builds/plugin-three.esm.js",
-  "browser": "builds/plugin-three.iife.js",
+  "main": "./builds/plugin-three.js",
+  "exports": {
+    ".": {
+      "node": "./builds/plugin-three.js",
+      "default": "./builds/plugin-three.js"
+    },
+    "./*": "./*"
+  },
+  "sideEffects": false,
+  "files": [
+    "builds",
+    "sources",
+    "CHANGELOG.md"
+  ],
   "homepage": "https://github.com/Itee/plugin-three#readme",
   "man": "./docs/index.html",
   "bugs": {
@@ -31,14 +42,6 @@
   "engines": {
     "node": ">=20"
   },
-  "os": [
-    "win32",
-    "linux"
-  ],
-  "cpu": [
-    "x64",
-    "ia32"
-  ],
   "scripts": {
     "default": "gulp --tasks",
     "refresh": "node ./node_modules/@itee/tasks/scripts/refresh.mjs",
