@@ -9,23 +9,23 @@
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
 
-import { TAbstractFileConverter } from '@itee/database'
+import { AbstractFileConverter } from '@itee/database'
 import { ASCLoader }              from '../../common/loaders/ASCLoader.js'
 
 /**
  * This class allow to convert .asc files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class AscToThree extends TAbstractFileConverter {
+class AscToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
         super( {
-            dumpType: TAbstractFileConverter.DumpType.String
+            dumpType: AbstractFileConverter.DumpType.String
         } )
     }
 

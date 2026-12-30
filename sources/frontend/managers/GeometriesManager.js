@@ -4,7 +4,7 @@
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  *
- * @requires {@link TDataBaseManager}
+ * @requires {@link DatabaseManager}
  * @requires '../../../node_modules/three/src/core/Geometry'
  * @requires { BufferGeometry } from 'three'
  * @requires '../../../node_modules/three/src/core/BufferAttribute'
@@ -13,7 +13,7 @@
 
 /* eslint-env browser */
 
-import { TDataBaseManager } from '@itee/client'
+import { DatabaseManager } from '@itee/client'
 import { toEnum }           from '@itee/utils'
 import {
     isDefined,
@@ -177,7 +177,7 @@ const ArrayType = /*#__PURE__*/toEnum( {
  * @classdesc Todo...
  * @example Todo...
  */
-class GeometriesManager extends TDataBaseManager {
+class GeometriesManager extends DatabaseManager {
 
     /**
      *

@@ -33,7 +33,7 @@
 
 import {
     Byte,
-    TBinaryReader
+    BinaryReader
 }                        from '@itee/client'
 import { DefaultLogger } from '@itee/core'
 import { toEnum }        from '@itee/utils'
@@ -93,7 +93,7 @@ class LASLoader {
         this.manager = manager
         this.logger  = logger
 
-        this._reader         = new TBinaryReader()
+        this._reader         = new BinaryReader()
         this._fullVersion    = ''
         this._boundingBox    = new Box3()
         this._points         = []

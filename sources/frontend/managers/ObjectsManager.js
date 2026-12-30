@@ -8,7 +8,7 @@
 
 /* eslint-env browser */
 
-import { TDataBaseManager }  from '@itee/client'
+import { DatabaseManager }  from '@itee/client'
 import {
     isDefined,
     isNotBoolean,
@@ -71,7 +71,7 @@ import { MaterialsManager }  from './MaterialsManager.js'
  * @classdesc Todo...
  * @example Todo...
  */
-class ObjectsManager extends TDataBaseManager {
+class ObjectsManager extends DatabaseManager {
 
     /**
      *

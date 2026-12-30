@@ -9,10 +9,10 @@
  * @license [MIT]{@link https://opensource.org/licenses/MIT}
  */
 
-import { TAbstractConverterManager } from '@itee/database'
+import { AbstractConverterManager } from '@itee/database'
 import {
-    TMongoDBPlugin,
-    TMongooseController
+    MongoDBPlugin,
+    MongooseController
 }                                    from '@itee/mongodb'
 import { Objects3DController }      from './controllers/Objects3DController.js'
 import { ColladaToThree }            from './converters/ColladaToThree.js'
@@ -210,7 +210,7 @@ import { Vector4Type }    from './types/Vector4.js'
 
 function registerPlugin( parameters ) {
 
-    return new TMongoDBPlugin( parameters )
+    return new MongoDBPlugin( parameters )
         .addType( ColorType )
         .addType( EulerType )
         .addType( Matrix3Type )
@@ -422,11 +422,11 @@ function registerPlugin( parameters ) {
                 }
             }
         } )
-        .addController( TMongooseController )
+        .addController( MongooseController )
         .addDescriptor( {
             route:      '/curves',
             controller: {
-                name:    'TMongooseController',
+                name:    'MongooseController',
                 options: {
                     schemaName: 'Curves'
                 },
@@ -453,7 +453,7 @@ function registerPlugin( parameters ) {
         .addDescriptor( {
             route:      '/geometries',
             controller: {
-                name:    'TMongooseController',
+                name:    'MongooseController',
                 options: {
                     schemaName: 'Geometries'
                 },
@@ -480,7 +480,7 @@ function registerPlugin( parameters ) {
         .addDescriptor( {
             route:      '/materials',
             controller: {
-                name:    'TMongooseController',
+                name:    'MongooseController',
                 options: {
                     schemaName: 'Materials'
                 },
@@ -507,7 +507,7 @@ function registerPlugin( parameters ) {
         .addDescriptor( {
             route:      '/textures',
             controller: {
-                name:    'TMongooseController',
+                name:    'MongooseController',
                 options: {
                     schemaName: 'Textures'
                 },
@@ -531,11 +531,11 @@ function registerPlugin( parameters ) {
                 }
             }
         } )
-        .addController( TAbstractConverterManager )
+        .addController( AbstractConverterManager )
         .addDescriptor( {
             route:      '/uploads',
             controller: {
-                name:    'TAbstractConverterManager',
+                name:    'AbstractConverterManager',
                 options: {
                     useNext:    true,
                     converters: {
@@ -602,7 +602,7 @@ export { registerPlugin }
 
 /*
  export default ( parameters ) => {
- return new TMongoDBPlugin( parameters )
+ return new MongoDBPlugin( parameters )
  .addType( ColorType )
  .addType( EulerType )
  .addType( Matrix3Type )
@@ -814,11 +814,11 @@ export { registerPlugin }
  }
  }
  } )
- .addController( TMongooseController )
+ .addController( MongooseController )
  .addDescriptor( {
  route:      '/curves',
  controller: {
- name:    'TMongooseController',
+ name:    'MongooseController',
  options: {
  schemaName: 'Curves'
  },
@@ -845,7 +845,7 @@ export { registerPlugin }
  .addDescriptor( {
  route:      '/geometries',
  controller: {
- name:    'TMongooseController',
+ name:    'MongooseController',
  options: {
  schemaName: 'Geometries'
  },
@@ -872,7 +872,7 @@ export { registerPlugin }
  .addDescriptor( {
  route:      '/materials',
  controller: {
- name:    'TMongooseController',
+ name:    'MongooseController',
  options: {
  schemaName: 'Materials'
  },
@@ -899,7 +899,7 @@ export { registerPlugin }
  .addDescriptor( {
  route:      '/textures',
  controller: {
- name:    'TMongooseController',
+ name:    'MongooseController',
  options: {
  schemaName: 'Textures'
  },
@@ -923,11 +923,11 @@ export { registerPlugin }
  }
  }
  } )
- .addController( TAbstractConverterManager )
+ .addController( AbstractConverterManager )
  .addDescriptor( {
  route:      '/uploads',
  controller: {
- name:    'TAbstractConverterManager',
+ name:    'AbstractConverterManager',
  options: {
  useNext:    true,
  converters: {

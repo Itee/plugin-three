@@ -9,22 +9,22 @@
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
 
-import { TAbstractFileConverter } from '@itee/database'
+import { AbstractFileConverter } from '@itee/database'
 import { DBFLoader }              from '../../common/loaders/DBFLoader.js'
 
 /**
  * This class allow to convert .dbf files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class DbfToThree extends TAbstractFileConverter {
+class DbfToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
-        super( { dumpType: TAbstractFileConverter.DumpType.ArrayBuffer } )
+        super( { dumpType: AbstractFileConverter.DumpType.ArrayBuffer } )
     }
 
     /**

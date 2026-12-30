@@ -11,7 +11,7 @@
  */
 
 import { DefaultLogger }         from '@itee/core'
-import { TAbstractDataInserter } from '@itee/database'
+import { AbstractDataInserter } from '@itee/database'
 import { toArray }               from '@itee/utils'
 import {
     isDefined,
@@ -24,9 +24,9 @@ import {
  * This class allow to insert ThreeJs stuff in MongoDB database.
  *
  * @class
- * @augments TAbstractDataInserter
+ * @augments AbstractDataInserter
  */
-class ThreeToMongoDB extends TAbstractDataInserter {
+class ThreeToMongoDB extends AbstractDataInserter {
 
     /**
      * @constructor

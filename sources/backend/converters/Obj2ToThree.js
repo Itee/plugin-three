@@ -9,7 +9,7 @@
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
 
-import { TAbstractFileConverter } from '@itee/database'
+import { AbstractFileConverter } from '@itee/database'
 import { OBJLoader2 }             from 'three-full'
 
 //import { OBJLoader2 }             from 'three-full/sources/loaders/OBJLoader2'
@@ -18,16 +18,16 @@ import { OBJLoader2 }             from 'three-full'
  * This class allow to convert .obj files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class Obj2ToThree extends TAbstractFileConverter {
+class Obj2ToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
         super( {
-            dumpType: TAbstractFileConverter.DumpType.JSON
+            dumpType: AbstractFileConverter.DumpType.JSON
         } )
     }
 

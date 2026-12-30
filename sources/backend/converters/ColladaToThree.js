@@ -9,7 +9,7 @@
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
 
-import { TAbstractFileConverter } from '@itee/database'
+import { AbstractFileConverter } from '@itee/database'
 import { ColladaLoader }          from 'three-full'
 
 //import { ColladaLoader }          from 'three-full/sources/loaders/ColladaLoader'
@@ -18,16 +18,16 @@ import { ColladaLoader }          from 'three-full'
  * This class allow to convert .dae files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class ColladaToThree extends TAbstractFileConverter {
+class ColladaToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
         super( {
-            dumpType: TAbstractFileConverter.DumpType.ArrayBuffer
+            dumpType: AbstractFileConverter.DumpType.ArrayBuffer
         } )
     }
 

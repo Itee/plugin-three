@@ -6,7 +6,7 @@
  *
  */
 
-import { TMongooseController } from '@itee/mongodb'
+import { MongooseController } from '@itee/mongodb'
 import {
     isArray,
     isDefined,
@@ -14,7 +14,7 @@ import {
     isNotDefined
 }                              from '@itee/validators'
 
-class Objects3DController extends TMongooseController {
+class Objects3DController extends MongooseController {
 
     constructor( parameters = {} ) {
         super( parameters )
@@ -171,7 +171,7 @@ class Objects3DController extends TMongooseController {
                     parent: parentResult
                 }
 
-                TMongooseController.returnData( deleteResult, response )
+                MongooseController.returnData( deleteResult, response )
 
 
             } else if ( alternative === 'allInOneByParentId' ) {
@@ -195,7 +195,7 @@ class Objects3DController extends TMongooseController {
                     this._deleteDocuments( 'Materials', cleanResults.materials )
                 ] )
 
-                TMongooseController.returnData( {
+                MongooseController.returnData( {
                     deletedObjectsCount,
                     deletedGeometriesResult,
                     deletedMaterialsResult
@@ -214,7 +214,7 @@ class Objects3DController extends TMongooseController {
 
         } catch ( error ) {
 
-            TMongooseController.returnError( error, response )
+            MongooseController.returnError( error, response )
 
         }
 

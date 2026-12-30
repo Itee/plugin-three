@@ -9,7 +9,7 @@
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
 
-import { TAbstractFileConverter } from '@itee/database'
+import { AbstractFileConverter } from '@itee/database'
 import { FBXLoader }              from 'three-full'
 
 //import { FBXLoader }              from 'three-full/sources/loaders/FBXLoader'
@@ -18,16 +18,16 @@ import { FBXLoader }              from 'three-full'
  * This class allow to convert .fbx files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class FbxToThree extends TAbstractFileConverter {
+class FbxToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
         super( {
-            dumpType: TAbstractFileConverter.DumpType.ArrayBuffer
+            dumpType: AbstractFileConverter.DumpType.ArrayBuffer
         } )
     }
 

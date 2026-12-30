@@ -8,7 +8,7 @@
  *
  */
 
-import { TDataBaseManager } from '@itee/client'
+import { DatabaseManager } from '@itee/client'
 import { isObject }         from '@itee/validators'
 //import { CurvePath }             from 'three-full/sources/core/CurvePath'
 //import { Path }                  from 'three-full/sources/core/Path'
@@ -42,7 +42,7 @@ import {
     SplineCurve
 }                           from 'three-full'
 
-class CurvesManager extends TDataBaseManager {
+class CurvesManager extends DatabaseManager {
 
     constructor( parameters = {} ) {
 

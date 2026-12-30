@@ -9,7 +9,7 @@
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
 
-import { TAbstractFileConverter } from '@itee/database'
+import { AbstractFileConverter } from '@itee/database'
 import { TDSLoader }              from 'three-full'
 
 //import { TDSLoader }              from 'three-full/sources/loaders/TDSLoader'
@@ -18,16 +18,16 @@ import { TDSLoader }              from 'three-full'
  * This class allow to convert .3ds files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class TdsToThree extends TAbstractFileConverter {
+class TdsToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
         super( {
-            dumpType: TAbstractFileConverter.DumpType.ArrayBuffer
+            dumpType: AbstractFileConverter.DumpType.ArrayBuffer
         } )
     }
 

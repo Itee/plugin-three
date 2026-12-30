@@ -9,7 +9,7 @@
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
 
-import { TAbstractFileConverter } from '@itee/database'
+import { AbstractFileConverter } from '@itee/database'
 import { MTLLoader }              from 'three-full'
 
 //import { MTLLoader }              from 'three-full/sources/loaders/MTLLoader'
@@ -18,16 +18,16 @@ import { MTLLoader }              from 'three-full'
  * This class allow to convert .mtl files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class MtlToThree extends TAbstractFileConverter {
+class MtlToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
         super( {
-            dumpType: TAbstractFileConverter.DumpType.String
+            dumpType: AbstractFileConverter.DumpType.String
         } )
     }
 

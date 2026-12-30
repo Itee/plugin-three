@@ -13,7 +13,7 @@
 
 import {
     Endianness,
-    TBinaryReader
+    BinaryReader
 }                        from '@itee/client'
 import { DefaultLogger } from '@itee/core'
 import { toEnum }        from '@itee/utils'
@@ -92,7 +92,7 @@ class DBFLoader {
             ...{
                 manager: DefaultLoadingManager,
                 logger:  DefaultLogger,
-                reader:  new TBinaryReader()
+                reader:  new BinaryReader()
             }, ...parameters
         }
 

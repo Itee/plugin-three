@@ -5,7 +5,7 @@
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  */
 
-import { TDataBaseManager } from '@itee/client'
+import { DatabaseManager } from '@itee/client'
 import { isObject }         from '@itee/validators'
 
 /**
@@ -13,7 +13,7 @@ import { isObject }         from '@itee/validators'
  * @classdesc Todo...
  * @example Todo...
  */
-class TexturesManager extends TDataBaseManager {
+class TexturesManager extends DatabaseManager {
 
     constructor( parameters = {} ) {
 

@@ -16,7 +16,7 @@
 
 import {
     Endianness,
-    TBinaryReader
+    BinaryReader
 }                        from '@itee/client'
 import { DefaultLogger } from '@itee/core'
 import {
@@ -83,7 +83,7 @@ class SHPLoader {
             ...{
                 manager:      DefaultLoadingManager,
                 logger:       DefaultLogger,
-                reader:       new TBinaryReader(),
+                reader:       new BinaryReader(),
                 globalOffset: new Vector3( 0, 0, 0 ),
                 worldAxis:    {
                     from: 'zUp',

@@ -8,11 +8,11 @@
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses}
  * 
  */
-import { TAbstractFileConverter, TAbstractDataInserter, TAbstractConverterManager } from '@itee/database';
-import { TMongooseController, TMongoDBPlugin } from '@itee/mongodb';
+import { AbstractFileConverter, AbstractDataInserter, AbstractConverterManager } from '@itee/database';
+import { MongooseController, MongoDBPlugin } from '@itee/mongodb';
 import require$$0$3, { isNotDefined, isDefined, isArray, isEmptyArray, isNull, isNotObject, isNotNumber, isNotString, isNotArray, isNaN as isNaN$1, isUndefined, isNotBoolean, isObject, isEmptyString, isBlankString, isString, isNotEmptyString, isNotEmptyArray } from '@itee/validators';
 import { ColladaLoader, DefaultLoadingManager, FileLoader, FBXLoader, ObjectLoader, MTLLoader, OBJLoader2, Vector3 as Vector3$1, Shape as Shape$1, STLLoader, TDSLoader, Box3 as Box3$1, Group as Group$1, BufferGeometry as BufferGeometry$2, BufferAttribute as BufferAttribute$1, PointsMaterial as PointsMaterial$1, Points as Points$1, EventDispatcher, Object3D as Object3D$2, Vector2, Spherical as Spherical$1, LineBasicMaterial as LineBasicMaterial$1, MeshBasicMaterial as MeshBasicMaterial$1, DoubleSide, Mesh as Mesh$1, OctahedronBufferGeometry as OctahedronBufferGeometry$1, Quaternion as Quaternion$1, EdgesGeometry as EdgesGeometry$1, LineSegments as LineSegments$1, Float32BufferAttribute, Line as Line$1, ArrowHelper as ArrowHelper$1, CylinderBufferGeometry as CylinderBufferGeometry$1, BoxBufferGeometry as BoxBufferGeometry$1, PlaneBufferGeometry as PlaneBufferGeometry$1, ConeBufferGeometry as ConeBufferGeometry$1, Plane as Plane$1, Raycaster, Euler, SplineCurve as SplineCurve$1, QuadraticBezierCurve3 as QuadraticBezierCurve3$1, QuadraticBezierCurve as QuadraticBezierCurve$1, Path as Path$1, LineCurve3 as LineCurve3$1, LineCurve as LineCurve$1, EllipseCurve as EllipseCurve$1, CurvePath as CurvePath$1, Curve as Curve$1, CubicBezierCurve3 as CubicBezierCurve3$1, CubicBezierCurve as CubicBezierCurve$1, CatmullRomCurve3 as CatmullRomCurve3$1, ArcCurve as ArcCurve$1, WireframeGeometry as WireframeGeometry$1, SphereGeometry as SphereGeometry$1, TubeGeometry as TubeGeometry$1, TorusKnotGeometry as TorusKnotGeometry$1, TorusGeometry as TorusGeometry$1, TextGeometry as TextGeometry$1, TetrahedronGeometry as TetrahedronGeometry$1, ShapeGeometry as ShapeGeometry$1, RingGeometry as RingGeometry$1, PolyhedronGeometry as PolyhedronGeometry$1, PlaneGeometry as PlaneGeometry$1, ParametricGeometry as ParametricGeometry$1, OctahedronGeometry as OctahedronGeometry$1, LatheGeometry as LatheGeometry$1, IcosahedronGeometry as IcosahedronGeometry$1, Geometry as Geometry$2, ExtrudeGeometry as ExtrudeGeometry$1, DodecahedronGeometry as DodecahedronGeometry$1, ConeGeometry as ConeGeometry$1, CylinderGeometry as CylinderGeometry$1, CircleGeometry as CircleGeometry$1, BoxGeometry as BoxGeometry$1, Face3 as Face3$1, InstancedBufferGeometry as InstancedBufferGeometry$1, SphereBufferGeometry as SphereBufferGeometry$1, TubeBufferGeometry as TubeBufferGeometry$1, TorusKnotBufferGeometry as TorusKnotBufferGeometry$1, TorusBufferGeometry as TorusBufferGeometry$1, TextBufferGeometry as TextBufferGeometry$1, TetrahedronBufferGeometry as TetrahedronBufferGeometry$1, RingBufferGeometry as RingBufferGeometry$1, PolyhedronBufferGeometry as PolyhedronBufferGeometry$1, ParametricBufferGeometry as ParametricBufferGeometry$1, LatheBufferGeometry as LatheBufferGeometry$1, IcosahedronBufferGeometry as IcosahedronBufferGeometry$1, ExtrudeBufferGeometry as ExtrudeBufferGeometry$1, DodecahedronBufferGeometry, CircleBufferGeometry as CircleBufferGeometry$1, TextureLoader, MeshLambertMaterial as MeshLambertMaterial$1, MeshPhongMaterial as MeshPhongMaterial$1, Color as Color$1, LinearFilter, ImageLoader, Sprite as Sprite$1, LineLoop as LineLoop$1, LOD as LOD$1, SkinnedMesh as SkinnedMesh$1, HemisphereLight as HemisphereLight$1, SpotLight as SpotLight$1, RectAreaLight as RectAreaLight$1, PointLight as PointLight$1, DirectionalLight as DirectionalLight$1, AmbientLight as AmbientLight$1, OrthographicCamera as OrthographicCamera$1, PerspectiveCamera as PerspectiveCamera$1, Scene as Scene$1, Fog as Fog$1, FogExp2, VertexColors } from 'three-full';
-import { TBinaryReader, Endianness, Byte, Keys, Mouse, TDataBaseManager } from '@itee/client';
+import { BinaryReader, Endianness, Byte, Keys, Mouse, DatabaseManager } from '@itee/client';
 import { DefaultLogger, OneHalf, SquareRootOfThreeOnTwo, SquareRootOfTwoOnTwo } from '@itee/core';
 import { toEnum, ringClockwise, ringContainsSome, toArray, degreesToRadians } from '@itee/utils';
 import { createRequire } from 'node:module';
@@ -27,7 +27,7 @@ import { BSON_DATA_OBJECT, BSON_DATA_ARRAY } from 'bson';
  */
 
 
-class Objects3DController extends TMongooseController {
+class Objects3DController extends MongooseController {
 
     constructor( parameters = {} ) {
         super( parameters );
@@ -195,7 +195,7 @@ class Objects3DController extends TMongooseController {
                     this._deleteDocuments( 'Materials', cleanResults.materials )
                 ] );
 
-                TMongooseController.returnData( {
+                MongooseController.returnData( {
                     deletedObjectsCount,
                     deletedGeometriesResult,
                     deletedMaterialsResult
@@ -205,7 +205,7 @@ class Objects3DController extends TMongooseController {
 
         } catch ( error ) {
 
-            TMongooseController.returnError( error, response );
+            MongooseController.returnError( error, response );
 
         }
 
@@ -395,16 +395,16 @@ class Objects3DController extends TMongooseController {
  * This class allow to convert .dae files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class ColladaToThree extends TAbstractFileConverter {
+class ColladaToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
         super( {
-            dumpType: TAbstractFileConverter.DumpType.ArrayBuffer
+            dumpType: AbstractFileConverter.DumpType.ArrayBuffer
         } );
     }
 
@@ -519,7 +519,7 @@ class DBFLoader {
             ...{
                 manager: DefaultLoadingManager,
                 logger:  DefaultLogger,
-                reader:  new TBinaryReader()
+                reader:  new BinaryReader()
             }, ...parameters
         };
 
@@ -1223,15 +1223,15 @@ DBFLoader.YearOffset    = 1900;
  * This class allow to convert .dbf files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class DbfToThree extends TAbstractFileConverter {
+class DbfToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
-        super( { dumpType: TAbstractFileConverter.DumpType.ArrayBuffer } );
+        super( { dumpType: AbstractFileConverter.DumpType.ArrayBuffer } );
     }
 
     /**
@@ -1282,16 +1282,16 @@ class DbfToThree extends TAbstractFileConverter {
  * This class allow to convert .fbx files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class FbxToThree extends TAbstractFileConverter {
+class FbxToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
         super( {
-            dumpType: TAbstractFileConverter.DumpType.ArrayBuffer
+            dumpType: AbstractFileConverter.DumpType.ArrayBuffer
         } );
     }
 
@@ -1343,16 +1343,16 @@ class FbxToThree extends TAbstractFileConverter {
  * This class allow to convert .json files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class JsonToThree extends TAbstractFileConverter {
+class JsonToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
         super( {
-            dumpType: TAbstractFileConverter.DumpType.JSON
+            dumpType: AbstractFileConverter.DumpType.JSON
         } );
     }
 
@@ -1404,16 +1404,16 @@ class JsonToThree extends TAbstractFileConverter {
  * This class allow to convert .mtl files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class MtlToThree extends TAbstractFileConverter {
+class MtlToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
         super( {
-            dumpType: TAbstractFileConverter.DumpType.String
+            dumpType: AbstractFileConverter.DumpType.String
         } );
     }
 
@@ -1464,16 +1464,16 @@ class MtlToThree extends TAbstractFileConverter {
  * This class allow to convert .obj files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class Obj2ToThree extends TAbstractFileConverter {
+class Obj2ToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
         super( {
-            dumpType: TAbstractFileConverter.DumpType.JSON
+            dumpType: AbstractFileConverter.DumpType.JSON
         } );
     }
 
@@ -1569,7 +1569,7 @@ class SHPLoader {
             ...{
                 manager:      DefaultLoadingManager,
                 logger:       DefaultLogger,
-                reader:       new TBinaryReader(),
+                reader:       new BinaryReader(),
                 globalOffset: new Vector3$1( 0, 0, 0 ),
                 worldAxis:    {
                     from: 'zUp',
@@ -2186,16 +2186,16 @@ SHPLoader.MinVersion    = 1000;
  * This class allow to convert .shp files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class ShpToThree extends TAbstractFileConverter {
+class ShpToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
         super( {
-            dumpType: TAbstractFileConverter.DumpType.ArrayBuffer
+            dumpType: AbstractFileConverter.DumpType.ArrayBuffer
         } );
     }
 
@@ -2247,16 +2247,16 @@ class ShpToThree extends TAbstractFileConverter {
  * This class allow to convert .shp files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class StlToThree extends TAbstractFileConverter {
+class StlToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
         super( {
-            dumpType: TAbstractFileConverter.DumpType.JSON
+            dumpType: AbstractFileConverter.DumpType.JSON
         } );
     }
 
@@ -2308,16 +2308,16 @@ class StlToThree extends TAbstractFileConverter {
  * This class allow to convert .3ds files into ThreeJs types
  *
  * @class
- * @augments TAbstractFileConverter
+ * @augments AbstractFileConverter
  */
-class TdsToThree extends TAbstractFileConverter {
+class TdsToThree extends AbstractFileConverter {
 
     /**
      * @constructor
      */
     constructor() {
         super( {
-            dumpType: TAbstractFileConverter.DumpType.ArrayBuffer
+            dumpType: AbstractFileConverter.DumpType.ArrayBuffer
         } );
     }
 
@@ -2368,9 +2368,9 @@ class TdsToThree extends TAbstractFileConverter {
  * This class allow to insert ThreeJs stuff in MongoDB database.
  *
  * @class
- * @augments TAbstractDataInserter
+ * @augments AbstractDataInserter
  */
-class ThreeToMongoDB extends TAbstractDataInserter {
+class ThreeToMongoDB extends AbstractDataInserter {
 
     /**
      * @constructor
@@ -3365,7 +3365,7 @@ function requireAudio () {
 	return Audio;
 }
 
-var AudioExports = requireAudio();
+var AudioExports = /*@__PURE__*/ requireAudio();
 
 var AudioListener = {};
 
@@ -3443,7 +3443,7 @@ function requireAudioListener () {
 	return AudioListener;
 }
 
-var AudioListenerExports = requireAudioListener();
+var AudioListenerExports = /*@__PURE__*/ requireAudioListener();
 
 var PositionalAudio = {};
 
@@ -3521,7 +3521,7 @@ function requirePositionalAudio () {
 	return PositionalAudio;
 }
 
-var PositionalAudioExports = requirePositionalAudio();
+var PositionalAudioExports = /*@__PURE__*/ requirePositionalAudio();
 
 var ArrayCamera = {};
 
@@ -3599,7 +3599,7 @@ function requireArrayCamera () {
 	return ArrayCamera;
 }
 
-var ArrayCameraExports = requireArrayCamera();
+var ArrayCameraExports = /*@__PURE__*/ requireArrayCamera();
 
 var Camera = {};
 
@@ -3677,7 +3677,7 @@ function requireCamera () {
 	return Camera;
 }
 
-var CameraExports = requireCamera();
+var CameraExports = /*@__PURE__*/ requireCamera();
 
 var CubeCamera = {};
 
@@ -3755,7 +3755,7 @@ function requireCubeCamera () {
 	return CubeCamera;
 }
 
-var CubeCameraExports = requireCubeCamera();
+var CubeCameraExports = /*@__PURE__*/ requireCubeCamera();
 
 var OrthographicCamera = {};
 
@@ -3833,7 +3833,7 @@ function requireOrthographicCamera () {
 	return OrthographicCamera;
 }
 
-var OrthographicCameraExports = requireOrthographicCamera();
+var OrthographicCameraExports = /*@__PURE__*/ requireOrthographicCamera();
 
 var PerspectiveCamera = {};
 
@@ -3911,7 +3911,7 @@ function requirePerspectiveCamera () {
 	return PerspectiveCamera;
 }
 
-var PerspectiveCameraExports = requirePerspectiveCamera();
+var PerspectiveCameraExports = /*@__PURE__*/ requirePerspectiveCamera();
 
 var BufferAttribute = {};
 
@@ -4130,7 +4130,7 @@ function requireBufferAttribute () {
 	return BufferAttribute;
 }
 
-var BufferAttributeExports = requireBufferAttribute();
+var BufferAttributeExports = /*@__PURE__*/ requireBufferAttribute();
 
 /**
  * @module Schemas/Core/BufferGeometry
@@ -4338,7 +4338,7 @@ var hasRequiredCurvePath;
 function requireCurvePath () {
 	if (hasRequiredCurvePath) return CurvePath;
 	hasRequiredCurvePath = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -4414,7 +4414,7 @@ function requireCurvePath () {
 	return CurvePath;
 }
 
-var CurvePathExports = requireCurvePath();
+var CurvePathExports = /*@__PURE__*/ requireCurvePath();
 
 var Face3 = {};
 
@@ -4474,7 +4474,7 @@ function requireFace3 () {
 	return Face3;
 }
 
-var Face3Exports = requireFace3();
+var Face3Exports = /*@__PURE__*/ requireFace3();
 
 /**
  * @module Schemas/Core/Geometry
@@ -4601,7 +4601,7 @@ var hasRequiredPath;
 function requirePath () {
 	if (hasRequiredPath) return Path;
 	hasRequiredPath = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -4687,7 +4687,7 @@ function requirePath () {
 	return Path;
 }
 
-var PathExports = requirePath();
+var PathExports = /*@__PURE__*/ requirePath();
 
 var Shape = {};
 
@@ -4706,7 +4706,7 @@ var hasRequiredShape;
 function requireShape () {
 	if (hasRequiredShape) return Shape;
 	hasRequiredShape = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -4811,7 +4811,7 @@ function requireShape () {
 	return Shape;
 }
 
-var ShapeExports = requireShape();
+var ShapeExports = /*@__PURE__*/ requireShape();
 
 var ArcCurve = {};
 
@@ -4830,7 +4830,7 @@ var hasRequiredArcCurve;
 function requireArcCurve () {
 	if (hasRequiredArcCurve) return ArcCurve;
 	hasRequiredArcCurve = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -4899,7 +4899,7 @@ function requireArcCurve () {
 	return ArcCurve;
 }
 
-var ArcCurveExports = requireArcCurve();
+var ArcCurveExports = /*@__PURE__*/ requireArcCurve();
 
 var CatmullRomCurve3 = {};
 
@@ -4918,7 +4918,7 @@ var hasRequiredCatmullRomCurve3;
 function requireCatmullRomCurve3 () {
 	if (hasRequiredCatmullRomCurve3) return CatmullRomCurve3;
 	hasRequiredCatmullRomCurve3 = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -4984,7 +4984,7 @@ function requireCatmullRomCurve3 () {
 	return CatmullRomCurve3;
 }
 
-var CatmullRomCurve3Exports = requireCatmullRomCurve3();
+var CatmullRomCurve3Exports = /*@__PURE__*/ requireCatmullRomCurve3();
 
 var CubicBezierCurve = {};
 
@@ -5003,7 +5003,7 @@ var hasRequiredCubicBezierCurve;
 function requireCubicBezierCurve () {
 	if (hasRequiredCubicBezierCurve) return CubicBezierCurve;
 	hasRequiredCubicBezierCurve = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -5069,7 +5069,7 @@ function requireCubicBezierCurve () {
 	return CubicBezierCurve;
 }
 
-var CubicBezierCurveExports = requireCubicBezierCurve();
+var CubicBezierCurveExports = /*@__PURE__*/ requireCubicBezierCurve();
 
 var CubicBezierCurve3 = {};
 
@@ -5088,7 +5088,7 @@ var hasRequiredCubicBezierCurve3;
 function requireCubicBezierCurve3 () {
 	if (hasRequiredCubicBezierCurve3) return CubicBezierCurve3;
 	hasRequiredCubicBezierCurve3 = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -5154,9 +5154,9 @@ function requireCubicBezierCurve3 () {
 	return CubicBezierCurve3;
 }
 
-var CubicBezierCurve3Exports = requireCubicBezierCurve3();
+var CubicBezierCurve3Exports = /*@__PURE__*/ requireCubicBezierCurve3();
 
-var CurveExports = requireCurve();
+var CurveExports = /*@__PURE__*/ requireCurve();
 
 var CurveExtras = {};
 
@@ -5175,7 +5175,7 @@ var hasRequiredCurveExtras;
 function requireCurveExtras () {
 	if (hasRequiredCurveExtras) return CurveExtras;
 	hasRequiredCurveExtras = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -5234,7 +5234,7 @@ function requireCurveExtras () {
 	return CurveExtras;
 }
 
-var CurveExtrasExports = requireCurveExtras();
+var CurveExtrasExports = /*@__PURE__*/ requireCurveExtras();
 
 var EllipseCurve = {};
 
@@ -5253,7 +5253,7 @@ var hasRequiredEllipseCurve;
 function requireEllipseCurve () {
 	if (hasRequiredEllipseCurve) return EllipseCurve;
 	hasRequiredEllipseCurve = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -5321,7 +5321,7 @@ function requireEllipseCurve () {
 	return EllipseCurve;
 }
 
-var EllipseCurveExports = requireEllipseCurve();
+var EllipseCurveExports = /*@__PURE__*/ requireEllipseCurve();
 
 var LineCurve = {};
 
@@ -5340,7 +5340,7 @@ var hasRequiredLineCurve;
 function requireLineCurve () {
 	if (hasRequiredLineCurve) return LineCurve;
 	hasRequiredLineCurve = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -5404,7 +5404,7 @@ function requireLineCurve () {
 	return LineCurve;
 }
 
-var LineCurveExports = requireLineCurve();
+var LineCurveExports = /*@__PURE__*/ requireLineCurve();
 
 var LineCurve3 = {};
 
@@ -5423,7 +5423,7 @@ var hasRequiredLineCurve3;
 function requireLineCurve3 () {
 	if (hasRequiredLineCurve3) return LineCurve3;
 	hasRequiredLineCurve3 = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -5487,7 +5487,7 @@ function requireLineCurve3 () {
 	return LineCurve3;
 }
 
-var LineCurve3Exports = requireLineCurve3();
+var LineCurve3Exports = /*@__PURE__*/ requireLineCurve3();
 
 var NURBSCurve = {};
 
@@ -5506,7 +5506,7 @@ var hasRequiredNURBSCurve;
 function requireNURBSCurve () {
 	if (hasRequiredNURBSCurve) return NURBSCurve;
 	hasRequiredNURBSCurve = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -5565,7 +5565,7 @@ function requireNURBSCurve () {
 	return NURBSCurve;
 }
 
-var NURBSCurveExports = requireNURBSCurve();
+var NURBSCurveExports = /*@__PURE__*/ requireNURBSCurve();
 
 var NURBSSurface = {};
 
@@ -5584,7 +5584,7 @@ var hasRequiredNURBSSurface;
 function requireNURBSSurface () {
 	if (hasRequiredNURBSSurface) return NURBSSurface;
 	hasRequiredNURBSSurface = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -5643,7 +5643,7 @@ function requireNURBSSurface () {
 	return NURBSSurface;
 }
 
-var NURBSSurfaceExports = requireNURBSSurface();
+var NURBSSurfaceExports = /*@__PURE__*/ requireNURBSSurface();
 
 var QuadraticBezierCurve = {};
 
@@ -5662,7 +5662,7 @@ var hasRequiredQuadraticBezierCurve;
 function requireQuadraticBezierCurve () {
 	if (hasRequiredQuadraticBezierCurve) return QuadraticBezierCurve;
 	hasRequiredQuadraticBezierCurve = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -5727,7 +5727,7 @@ function requireQuadraticBezierCurve () {
 	return QuadraticBezierCurve;
 }
 
-var QuadraticBezierCurveExports = requireQuadraticBezierCurve();
+var QuadraticBezierCurveExports = /*@__PURE__*/ requireQuadraticBezierCurve();
 
 var QuadraticBezierCurve3 = {};
 
@@ -5746,7 +5746,7 @@ var hasRequiredQuadraticBezierCurve3;
 function requireQuadraticBezierCurve3 () {
 	if (hasRequiredQuadraticBezierCurve3) return QuadraticBezierCurve3;
 	hasRequiredQuadraticBezierCurve3 = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -5811,7 +5811,7 @@ function requireQuadraticBezierCurve3 () {
 	return QuadraticBezierCurve3;
 }
 
-var QuadraticBezierCurve3Exports = requireQuadraticBezierCurve3();
+var QuadraticBezierCurve3Exports = /*@__PURE__*/ requireQuadraticBezierCurve3();
 
 var SplineCurve = {};
 
@@ -5830,7 +5830,7 @@ var hasRequiredSplineCurve;
 function requireSplineCurve () {
 	if (hasRequiredSplineCurve) return SplineCurve;
 	hasRequiredSplineCurve = 1;
-	const { Curve } = requireCurve();
+	const { Curve } = /*@__PURE__*/ requireCurve();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -5893,7 +5893,7 @@ function requireSplineCurve () {
 	return SplineCurve;
 }
 
-var SplineCurveExports = requireSplineCurve();
+var SplineCurveExports = /*@__PURE__*/ requireSplineCurve();
 
 var BoxBufferGeometry = {};
 
@@ -5973,7 +5973,7 @@ function requireBoxBufferGeometry () {
 	return BoxBufferGeometry;
 }
 
-var BoxBufferGeometryExports = requireBoxBufferGeometry();
+var BoxBufferGeometryExports = /*@__PURE__*/ requireBoxBufferGeometry();
 
 var BoxGeometry = {};
 
@@ -6053,7 +6053,7 @@ function requireBoxGeometry () {
 	return BoxGeometry;
 }
 
-var BoxGeometryExports = requireBoxGeometry();
+var BoxGeometryExports = /*@__PURE__*/ requireBoxGeometry();
 
 var CircleBufferGeometry = {};
 
@@ -6131,7 +6131,7 @@ function requireCircleBufferGeometry () {
 	return CircleBufferGeometry;
 }
 
-var CircleBufferGeometryExports = requireCircleBufferGeometry();
+var CircleBufferGeometryExports = /*@__PURE__*/ requireCircleBufferGeometry();
 
 var CircleGeometry = {};
 
@@ -6209,7 +6209,7 @@ function requireCircleGeometry () {
 	return CircleGeometry;
 }
 
-var CircleGeometryExports = requireCircleGeometry();
+var CircleGeometryExports = /*@__PURE__*/ requireCircleGeometry();
 
 var ConeBufferGeometry = {};
 
@@ -6287,7 +6287,7 @@ function requireConeBufferGeometry () {
 	return ConeBufferGeometry;
 }
 
-var ConeBufferGeometryExports = requireConeBufferGeometry();
+var ConeBufferGeometryExports = /*@__PURE__*/ requireConeBufferGeometry();
 
 var ConeGeometry = {};
 
@@ -6365,7 +6365,7 @@ function requireConeGeometry () {
 	return ConeGeometry;
 }
 
-var ConeGeometryExports = requireConeGeometry();
+var ConeGeometryExports = /*@__PURE__*/ requireConeGeometry();
 
 var ConvexGeometry = {};
 
@@ -6443,7 +6443,7 @@ function requireConvexGeometry () {
 	return ConvexGeometry;
 }
 
-var ConvexGeometryExports = requireConvexGeometry();
+var ConvexGeometryExports = /*@__PURE__*/ requireConvexGeometry();
 
 var CylinderBufferGeometry = {};
 
@@ -6521,7 +6521,7 @@ function requireCylinderBufferGeometry () {
 	return CylinderBufferGeometry;
 }
 
-var CylinderBufferGeometryExports = requireCylinderBufferGeometry();
+var CylinderBufferGeometryExports = /*@__PURE__*/ requireCylinderBufferGeometry();
 
 var CylinderGeometry = {};
 
@@ -6599,7 +6599,7 @@ function requireCylinderGeometry () {
 	return CylinderGeometry;
 }
 
-var CylinderGeometryExports = requireCylinderGeometry();
+var CylinderGeometryExports = /*@__PURE__*/ requireCylinderGeometry();
 
 var DecalGeometry = {};
 
@@ -6677,7 +6677,7 @@ function requireDecalGeometry () {
 	return DecalGeometry;
 }
 
-var DecalGeometryExports = requireDecalGeometry();
+var DecalGeometryExports = /*@__PURE__*/ requireDecalGeometry();
 
 var DodecahedronGeometry = {};
 
@@ -6755,7 +6755,7 @@ function requireDodecahedronGeometry () {
 	return DodecahedronGeometry;
 }
 
-var DodecahedronGeometryExports = requireDodecahedronGeometry();
+var DodecahedronGeometryExports = /*@__PURE__*/ requireDodecahedronGeometry();
 
 var EdgesGeometry = {};
 
@@ -6833,7 +6833,7 @@ function requireEdgesGeometry () {
 	return EdgesGeometry;
 }
 
-var EdgesGeometryExports = requireEdgesGeometry();
+var EdgesGeometryExports = /*@__PURE__*/ requireEdgesGeometry();
 
 var ExtrudeBufferGeometry = {};
 
@@ -6911,7 +6911,7 @@ function requireExtrudeBufferGeometry () {
 	return ExtrudeBufferGeometry;
 }
 
-var ExtrudeBufferGeometryExports = requireExtrudeBufferGeometry();
+var ExtrudeBufferGeometryExports = /*@__PURE__*/ requireExtrudeBufferGeometry();
 
 var ExtrudeGeometry = {};
 
@@ -6989,7 +6989,7 @@ function requireExtrudeGeometry () {
 	return ExtrudeGeometry;
 }
 
-var ExtrudeGeometryExports = requireExtrudeGeometry();
+var ExtrudeGeometryExports = /*@__PURE__*/ requireExtrudeGeometry();
 
 var IcosahedronBufferGeometry = {};
 
@@ -7067,7 +7067,7 @@ function requireIcosahedronBufferGeometry () {
 	return IcosahedronBufferGeometry;
 }
 
-var IcosahedronBufferGeometryExports = requireIcosahedronBufferGeometry();
+var IcosahedronBufferGeometryExports = /*@__PURE__*/ requireIcosahedronBufferGeometry();
 
 var IcosahedronGeometry = {};
 
@@ -7145,7 +7145,7 @@ function requireIcosahedronGeometry () {
 	return IcosahedronGeometry;
 }
 
-var IcosahedronGeometryExports = requireIcosahedronGeometry();
+var IcosahedronGeometryExports = /*@__PURE__*/ requireIcosahedronGeometry();
 
 var InstancedBufferGeometry = {};
 
@@ -7223,7 +7223,7 @@ function requireInstancedBufferGeometry () {
 	return InstancedBufferGeometry;
 }
 
-var InstancedBufferGeometryExports = requireInstancedBufferGeometry();
+var InstancedBufferGeometryExports = /*@__PURE__*/ requireInstancedBufferGeometry();
 
 var LatheBufferGeometry = {};
 
@@ -7301,7 +7301,7 @@ function requireLatheBufferGeometry () {
 	return LatheBufferGeometry;
 }
 
-var LatheBufferGeometryExports = requireLatheBufferGeometry();
+var LatheBufferGeometryExports = /*@__PURE__*/ requireLatheBufferGeometry();
 
 var LatheGeometry = {};
 
@@ -7379,7 +7379,7 @@ function requireLatheGeometry () {
 	return LatheGeometry;
 }
 
-var LatheGeometryExports = requireLatheGeometry();
+var LatheGeometryExports = /*@__PURE__*/ requireLatheGeometry();
 
 var OctahedronBufferGeometry = {};
 
@@ -7457,7 +7457,7 @@ function requireOctahedronBufferGeometry () {
 	return OctahedronBufferGeometry;
 }
 
-var OctahedronBufferGeometryExports = requireOctahedronBufferGeometry();
+var OctahedronBufferGeometryExports = /*@__PURE__*/ requireOctahedronBufferGeometry();
 
 var OctahedronGeometry = {};
 
@@ -7535,7 +7535,7 @@ function requireOctahedronGeometry () {
 	return OctahedronGeometry;
 }
 
-var OctahedronGeometryExports = requireOctahedronGeometry();
+var OctahedronGeometryExports = /*@__PURE__*/ requireOctahedronGeometry();
 
 var ParametricBufferGeometry = {};
 
@@ -7613,7 +7613,7 @@ function requireParametricBufferGeometry () {
 	return ParametricBufferGeometry;
 }
 
-var ParametricBufferGeometryExports = requireParametricBufferGeometry();
+var ParametricBufferGeometryExports = /*@__PURE__*/ requireParametricBufferGeometry();
 
 var ParametricGeometry = {};
 
@@ -7691,7 +7691,7 @@ function requireParametricGeometry () {
 	return ParametricGeometry;
 }
 
-var ParametricGeometryExports = requireParametricGeometry();
+var ParametricGeometryExports = /*@__PURE__*/ requireParametricGeometry();
 
 var PlaneBufferGeometry = {};
 
@@ -7769,7 +7769,7 @@ function requirePlaneBufferGeometry () {
 	return PlaneBufferGeometry;
 }
 
-var PlaneBufferGeometryExports = requirePlaneBufferGeometry();
+var PlaneBufferGeometryExports = /*@__PURE__*/ requirePlaneBufferGeometry();
 
 var PlaneGeometry = {};
 
@@ -7847,7 +7847,7 @@ function requirePlaneGeometry () {
 	return PlaneGeometry;
 }
 
-var PlaneGeometryExports = requirePlaneGeometry();
+var PlaneGeometryExports = /*@__PURE__*/ requirePlaneGeometry();
 
 var PolyhedronBufferGeometry = {};
 
@@ -7925,7 +7925,7 @@ function requirePolyhedronBufferGeometry () {
 	return PolyhedronBufferGeometry;
 }
 
-var PolyhedronBufferGeometryExports = requirePolyhedronBufferGeometry();
+var PolyhedronBufferGeometryExports = /*@__PURE__*/ requirePolyhedronBufferGeometry();
 
 var PolyhedronGeometry = {};
 
@@ -8003,7 +8003,7 @@ function requirePolyhedronGeometry () {
 	return PolyhedronGeometry;
 }
 
-var PolyhedronGeometryExports = requirePolyhedronGeometry();
+var PolyhedronGeometryExports = /*@__PURE__*/ requirePolyhedronGeometry();
 
 var RingBufferGeometry = {};
 
@@ -8081,7 +8081,7 @@ function requireRingBufferGeometry () {
 	return RingBufferGeometry;
 }
 
-var RingBufferGeometryExports = requireRingBufferGeometry();
+var RingBufferGeometryExports = /*@__PURE__*/ requireRingBufferGeometry();
 
 var RingGeometry = {};
 
@@ -8159,7 +8159,7 @@ function requireRingGeometry () {
 	return RingGeometry;
 }
 
-var RingGeometryExports = requireRingGeometry();
+var RingGeometryExports = /*@__PURE__*/ requireRingGeometry();
 
 var ShapeBufferGeometry = {};
 
@@ -8291,7 +8291,7 @@ function requireShapeBufferGeometry () {
 	return ShapeBufferGeometry;
 }
 
-var ShapeBufferGeometryExports = requireShapeBufferGeometry();
+var ShapeBufferGeometryExports = /*@__PURE__*/ requireShapeBufferGeometry();
 
 var ShapeGeometry = {};
 
@@ -8369,7 +8369,7 @@ function requireShapeGeometry () {
 	return ShapeGeometry;
 }
 
-var ShapeGeometryExports = requireShapeGeometry();
+var ShapeGeometryExports = /*@__PURE__*/ requireShapeGeometry();
 
 var SphereBufferGeometry = {};
 
@@ -8447,7 +8447,7 @@ function requireSphereBufferGeometry () {
 	return SphereBufferGeometry;
 }
 
-var SphereBufferGeometryExports = requireSphereBufferGeometry();
+var SphereBufferGeometryExports = /*@__PURE__*/ requireSphereBufferGeometry();
 
 var SphereGeometry = {};
 
@@ -8525,7 +8525,7 @@ function requireSphereGeometry () {
 	return SphereGeometry;
 }
 
-var SphereGeometryExports = requireSphereGeometry();
+var SphereGeometryExports = /*@__PURE__*/ requireSphereGeometry();
 
 var TeopotBufferGeometry = {};
 
@@ -8603,7 +8603,7 @@ function requireTeopotBufferGeometry () {
 	return TeopotBufferGeometry;
 }
 
-var TeopotBufferGeometryExports = requireTeopotBufferGeometry();
+var TeopotBufferGeometryExports = /*@__PURE__*/ requireTeopotBufferGeometry();
 
 var TetrahedronBufferGeometry = {};
 
@@ -8681,7 +8681,7 @@ function requireTetrahedronBufferGeometry () {
 	return TetrahedronBufferGeometry;
 }
 
-var TetrahedronBufferGeometryExports = requireTetrahedronBufferGeometry();
+var TetrahedronBufferGeometryExports = /*@__PURE__*/ requireTetrahedronBufferGeometry();
 
 var TetrahedronGeometry = {};
 
@@ -8759,7 +8759,7 @@ function requireTetrahedronGeometry () {
 	return TetrahedronGeometry;
 }
 
-var TetrahedronGeometryExports = requireTetrahedronGeometry();
+var TetrahedronGeometryExports = /*@__PURE__*/ requireTetrahedronGeometry();
 
 var TextBufferGeometry = {};
 
@@ -8837,7 +8837,7 @@ function requireTextBufferGeometry () {
 	return TextBufferGeometry;
 }
 
-var TextBufferGeometryExports = requireTextBufferGeometry();
+var TextBufferGeometryExports = /*@__PURE__*/ requireTextBufferGeometry();
 
 var TextGeometry = {};
 
@@ -8915,7 +8915,7 @@ function requireTextGeometry () {
 	return TextGeometry;
 }
 
-var TextGeometryExports = requireTextGeometry();
+var TextGeometryExports = /*@__PURE__*/ requireTextGeometry();
 
 var TorusBufferGeometry = {};
 
@@ -8993,7 +8993,7 @@ function requireTorusBufferGeometry () {
 	return TorusBufferGeometry;
 }
 
-var TorusBufferGeometryExports = requireTorusBufferGeometry();
+var TorusBufferGeometryExports = /*@__PURE__*/ requireTorusBufferGeometry();
 
 var TorusGeometry = {};
 
@@ -9071,7 +9071,7 @@ function requireTorusGeometry () {
 	return TorusGeometry;
 }
 
-var TorusGeometryExports = requireTorusGeometry();
+var TorusGeometryExports = /*@__PURE__*/ requireTorusGeometry();
 
 var TorusKnotBufferGeometry = {};
 
@@ -9149,7 +9149,7 @@ function requireTorusKnotBufferGeometry () {
 	return TorusKnotBufferGeometry;
 }
 
-var TorusKnotBufferGeometryExports = requireTorusKnotBufferGeometry();
+var TorusKnotBufferGeometryExports = /*@__PURE__*/ requireTorusKnotBufferGeometry();
 
 var TorusKnotGeometry = {};
 
@@ -9227,7 +9227,7 @@ function requireTorusKnotGeometry () {
 	return TorusKnotGeometry;
 }
 
-var TorusKnotGeometryExports = requireTorusKnotGeometry();
+var TorusKnotGeometryExports = /*@__PURE__*/ requireTorusKnotGeometry();
 
 var TubeBufferGeometry = {};
 
@@ -9305,7 +9305,7 @@ function requireTubeBufferGeometry () {
 	return TubeBufferGeometry;
 }
 
-var TubeBufferGeometryExports = requireTubeBufferGeometry();
+var TubeBufferGeometryExports = /*@__PURE__*/ requireTubeBufferGeometry();
 
 var TubeGeometry = {};
 
@@ -9383,7 +9383,7 @@ function requireTubeGeometry () {
 	return TubeGeometry;
 }
 
-var TubeGeometryExports = requireTubeGeometry();
+var TubeGeometryExports = /*@__PURE__*/ requireTubeGeometry();
 
 var WireframeGeometry = {};
 
@@ -9461,7 +9461,7 @@ function requireWireframeGeometry () {
 	return WireframeGeometry;
 }
 
-var WireframeGeometryExports = requireWireframeGeometry();
+var WireframeGeometryExports = /*@__PURE__*/ requireWireframeGeometry();
 
 var ArrowHelper = {};
 
@@ -9539,7 +9539,7 @@ function requireArrowHelper () {
 	return ArrowHelper;
 }
 
-var ArrowHelperExports = requireArrowHelper();
+var ArrowHelperExports = /*@__PURE__*/ requireArrowHelper();
 
 var AxesHelper = {};
 
@@ -9617,7 +9617,7 @@ function requireAxesHelper () {
 	return AxesHelper;
 }
 
-var AxesHelperExports = requireAxesHelper();
+var AxesHelperExports = /*@__PURE__*/ requireAxesHelper();
 
 var Box3Helper = {};
 
@@ -9695,7 +9695,7 @@ function requireBox3Helper () {
 	return Box3Helper;
 }
 
-var Box3HelperExports = requireBox3Helper();
+var Box3HelperExports = /*@__PURE__*/ requireBox3Helper();
 
 var BoxHelper = {};
 
@@ -9773,7 +9773,7 @@ function requireBoxHelper () {
 	return BoxHelper;
 }
 
-var BoxHelperExports = requireBoxHelper();
+var BoxHelperExports = /*@__PURE__*/ requireBoxHelper();
 
 var CameraHelper = {};
 
@@ -9851,7 +9851,7 @@ function requireCameraHelper () {
 	return CameraHelper;
 }
 
-var CameraHelperExports = requireCameraHelper();
+var CameraHelperExports = /*@__PURE__*/ requireCameraHelper();
 
 var DirectionalLightHelper = {};
 
@@ -9929,7 +9929,7 @@ function requireDirectionalLightHelper () {
 	return DirectionalLightHelper;
 }
 
-var DirectionalLightHelperExports = requireDirectionalLightHelper();
+var DirectionalLightHelperExports = /*@__PURE__*/ requireDirectionalLightHelper();
 
 var FaceNormalsHelper = {};
 
@@ -10007,7 +10007,7 @@ function requireFaceNormalsHelper () {
 	return FaceNormalsHelper;
 }
 
-var FaceNormalsHelperExports = requireFaceNormalsHelper();
+var FaceNormalsHelperExports = /*@__PURE__*/ requireFaceNormalsHelper();
 
 var GridHelper = {};
 
@@ -10085,7 +10085,7 @@ function requireGridHelper () {
 	return GridHelper;
 }
 
-var GridHelperExports = requireGridHelper();
+var GridHelperExports = /*@__PURE__*/ requireGridHelper();
 
 var HemisphereLightHelper = {};
 
@@ -10163,7 +10163,7 @@ function requireHemisphereLightHelper () {
 	return HemisphereLightHelper;
 }
 
-var HemisphereLightHelperExports = requireHemisphereLightHelper();
+var HemisphereLightHelperExports = /*@__PURE__*/ requireHemisphereLightHelper();
 
 var PlaneHelper = {};
 
@@ -10241,7 +10241,7 @@ function requirePlaneHelper () {
 	return PlaneHelper;
 }
 
-var PlaneHelperExports = requirePlaneHelper();
+var PlaneHelperExports = /*@__PURE__*/ requirePlaneHelper();
 
 var PointLightHelper = {};
 
@@ -10319,7 +10319,7 @@ function requirePointLightHelper () {
 	return PointLightHelper;
 }
 
-var PointLightHelperExports = requirePointLightHelper();
+var PointLightHelperExports = /*@__PURE__*/ requirePointLightHelper();
 
 var PolarGridHelper = {};
 
@@ -10397,7 +10397,7 @@ function requirePolarGridHelper () {
 	return PolarGridHelper;
 }
 
-var PolarGridHelperExports = requirePolarGridHelper();
+var PolarGridHelperExports = /*@__PURE__*/ requirePolarGridHelper();
 
 var RectAreaLightHelper = {};
 
@@ -10475,7 +10475,7 @@ function requireRectAreaLightHelper () {
 	return RectAreaLightHelper;
 }
 
-var RectAreaLightHelperExports = requireRectAreaLightHelper();
+var RectAreaLightHelperExports = /*@__PURE__*/ requireRectAreaLightHelper();
 
 var SkeletonHelper = {};
 
@@ -10553,7 +10553,7 @@ function requireSkeletonHelper () {
 	return SkeletonHelper;
 }
 
-var SkeletonHelperExports = requireSkeletonHelper();
+var SkeletonHelperExports = /*@__PURE__*/ requireSkeletonHelper();
 
 var SpotLightHelper = {};
 
@@ -10631,7 +10631,7 @@ function requireSpotLightHelper () {
 	return SpotLightHelper;
 }
 
-var SpotLightHelperExports = requireSpotLightHelper();
+var SpotLightHelperExports = /*@__PURE__*/ requireSpotLightHelper();
 
 var VertexNormalsHelper = {};
 
@@ -10709,7 +10709,7 @@ function requireVertexNormalsHelper () {
 	return VertexNormalsHelper;
 }
 
-var VertexNormalsHelperExports = requireVertexNormalsHelper();
+var VertexNormalsHelperExports = /*@__PURE__*/ requireVertexNormalsHelper();
 
 var AmbientLight = {};
 
@@ -10787,7 +10787,7 @@ function requireAmbientLight () {
 	return AmbientLight;
 }
 
-var AmbientLightExports = requireAmbientLight();
+var AmbientLightExports = /*@__PURE__*/ requireAmbientLight();
 
 var DirectionalLight = {};
 
@@ -10865,7 +10865,7 @@ function requireDirectionalLight () {
 	return DirectionalLight;
 }
 
-var DirectionalLightExports = requireDirectionalLight();
+var DirectionalLightExports = /*@__PURE__*/ requireDirectionalLight();
 
 var HemisphereLight = {};
 
@@ -10943,7 +10943,7 @@ function requireHemisphereLight () {
 	return HemisphereLight;
 }
 
-var HemisphereLightExports = requireHemisphereLight();
+var HemisphereLightExports = /*@__PURE__*/ requireHemisphereLight();
 
 var Light = {};
 
@@ -11021,7 +11021,7 @@ function requireLight () {
 	return Light;
 }
 
-var LightExports = requireLight();
+var LightExports = /*@__PURE__*/ requireLight();
 
 var PointLight = {};
 
@@ -11099,7 +11099,7 @@ function requirePointLight () {
 	return PointLight;
 }
 
-var PointLightExports = requirePointLight();
+var PointLightExports = /*@__PURE__*/ requirePointLight();
 
 var RectAreaLight = {};
 
@@ -11177,7 +11177,7 @@ function requireRectAreaLight () {
 	return RectAreaLight;
 }
 
-var RectAreaLightExports = requireRectAreaLight();
+var RectAreaLightExports = /*@__PURE__*/ requireRectAreaLight();
 
 var SpotLight = {};
 
@@ -11255,7 +11255,7 @@ function requireSpotLight () {
 	return SpotLight;
 }
 
-var SpotLightExports = requireSpotLight();
+var SpotLightExports = /*@__PURE__*/ requireSpotLight();
 
 var LineBasicMaterial = {};
 
@@ -11390,7 +11390,7 @@ var hasRequiredLineBasicMaterial;
 function requireLineBasicMaterial () {
 	if (hasRequiredLineBasicMaterial) return LineBasicMaterial;
 	hasRequiredLineBasicMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -11457,7 +11457,7 @@ function requireLineBasicMaterial () {
 	return LineBasicMaterial;
 }
 
-var LineBasicMaterialExports = requireLineBasicMaterial();
+var LineBasicMaterialExports = /*@__PURE__*/ requireLineBasicMaterial();
 
 var LineDashedMaterial = {};
 
@@ -11476,7 +11476,7 @@ var hasRequiredLineDashedMaterial;
 function requireLineDashedMaterial () {
 	if (hasRequiredLineDashedMaterial) return LineDashedMaterial;
 	hasRequiredLineDashedMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -11549,9 +11549,9 @@ function requireLineDashedMaterial () {
 	return LineDashedMaterial;
 }
 
-var LineDashedMaterialExports = requireLineDashedMaterial();
+var LineDashedMaterialExports = /*@__PURE__*/ requireLineDashedMaterial();
 
-var MaterialExports = requireMaterial();
+var MaterialExports = /*@__PURE__*/ requireMaterial();
 
 var MeshBasicMaterial = {};
 
@@ -11570,7 +11570,7 @@ var hasRequiredMeshBasicMaterial;
 function requireMeshBasicMaterial () {
 	if (hasRequiredMeshBasicMaterial) return MeshBasicMaterial;
 	hasRequiredMeshBasicMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -11652,7 +11652,7 @@ function requireMeshBasicMaterial () {
 	return MeshBasicMaterial;
 }
 
-var MeshBasicMaterialExports = requireMeshBasicMaterial();
+var MeshBasicMaterialExports = /*@__PURE__*/ requireMeshBasicMaterial();
 
 var MeshDepthMaterial = {};
 
@@ -11671,7 +11671,7 @@ var hasRequiredMeshDepthMaterial;
 function requireMeshDepthMaterial () {
 	if (hasRequiredMeshDepthMaterial) return MeshDepthMaterial;
 	hasRequiredMeshDepthMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -11745,7 +11745,7 @@ function requireMeshDepthMaterial () {
 	return MeshDepthMaterial;
 }
 
-var MeshDepthMaterialExports = requireMeshDepthMaterial();
+var MeshDepthMaterialExports = /*@__PURE__*/ requireMeshDepthMaterial();
 
 var MeshLambertMaterial = {};
 
@@ -11764,7 +11764,7 @@ var hasRequiredMeshLambertMaterial;
 function requireMeshLambertMaterial () {
 	if (hasRequiredMeshLambertMaterial) return MeshLambertMaterial;
 	hasRequiredMeshLambertMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -11849,7 +11849,7 @@ function requireMeshLambertMaterial () {
 	return MeshLambertMaterial;
 }
 
-var MeshLambertMaterialExports = requireMeshLambertMaterial();
+var MeshLambertMaterialExports = /*@__PURE__*/ requireMeshLambertMaterial();
 
 var MeshNormalMaterial = {};
 
@@ -11868,7 +11868,7 @@ var hasRequiredMeshNormalMaterial;
 function requireMeshNormalMaterial () {
 	if (hasRequiredMeshNormalMaterial) return MeshNormalMaterial;
 	hasRequiredMeshNormalMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -11945,7 +11945,7 @@ function requireMeshNormalMaterial () {
 	return MeshNormalMaterial;
 }
 
-var MeshNormalMaterialExports = requireMeshNormalMaterial();
+var MeshNormalMaterialExports = /*@__PURE__*/ requireMeshNormalMaterial();
 
 var MeshPhongMaterial = {};
 
@@ -11964,7 +11964,7 @@ var hasRequiredMeshPhongMaterial;
 function requireMeshPhongMaterial () {
 	if (hasRequiredMeshPhongMaterial) return MeshPhongMaterial;
 	hasRequiredMeshPhongMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -12059,7 +12059,7 @@ function requireMeshPhongMaterial () {
 	return MeshPhongMaterial;
 }
 
-var MeshPhongMaterialExports = requireMeshPhongMaterial();
+var MeshPhongMaterialExports = /*@__PURE__*/ requireMeshPhongMaterial();
 
 var MeshPhysicalMaterial = {};
 
@@ -12078,7 +12078,7 @@ var hasRequiredMeshPhysicalMaterial;
 function requireMeshPhysicalMaterial () {
 	if (hasRequiredMeshPhysicalMaterial) return MeshPhysicalMaterial;
 	hasRequiredMeshPhysicalMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -12141,7 +12141,7 @@ function requireMeshPhysicalMaterial () {
 	return MeshPhysicalMaterial;
 }
 
-var MeshPhysicalMaterialExports = requireMeshPhysicalMaterial();
+var MeshPhysicalMaterialExports = /*@__PURE__*/ requireMeshPhysicalMaterial();
 
 var MeshStandardMaterial = {};
 
@@ -12160,7 +12160,7 @@ var hasRequiredMeshStandardMaterial;
 function requireMeshStandardMaterial () {
 	if (hasRequiredMeshStandardMaterial) return MeshStandardMaterial;
 	hasRequiredMeshStandardMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -12255,7 +12255,7 @@ function requireMeshStandardMaterial () {
 	return MeshStandardMaterial;
 }
 
-var MeshStandardMaterialExports = requireMeshStandardMaterial();
+var MeshStandardMaterialExports = /*@__PURE__*/ requireMeshStandardMaterial();
 
 var MeshToonMaterial = {};
 
@@ -12274,7 +12274,7 @@ var hasRequiredMeshToonMaterial;
 function requireMeshToonMaterial () {
 	if (hasRequiredMeshToonMaterial) return MeshToonMaterial;
 	hasRequiredMeshToonMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -12373,7 +12373,7 @@ function requireMeshToonMaterial () {
 	return MeshToonMaterial;
 }
 
-var MeshToonMaterialExports = requireMeshToonMaterial();
+var MeshToonMaterialExports = /*@__PURE__*/ requireMeshToonMaterial();
 
 var PointsMaterial = {};
 
@@ -12392,7 +12392,7 @@ var hasRequiredPointsMaterial;
 function requirePointsMaterial () {
 	if (hasRequiredPointsMaterial) return PointsMaterial;
 	hasRequiredPointsMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -12460,7 +12460,7 @@ function requirePointsMaterial () {
 	return PointsMaterial;
 }
 
-var PointsMaterialExports = requirePointsMaterial();
+var PointsMaterialExports = /*@__PURE__*/ requirePointsMaterial();
 
 var RawShaderMaterial = {};
 
@@ -12479,7 +12479,7 @@ var hasRequiredRawShaderMaterial;
 function requireRawShaderMaterial () {
 	if (hasRequiredRawShaderMaterial) return RawShaderMaterial;
 	hasRequiredRawShaderMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -12561,7 +12561,7 @@ function requireRawShaderMaterial () {
 	return RawShaderMaterial;
 }
 
-var RawShaderMaterialExports = requireRawShaderMaterial();
+var RawShaderMaterialExports = /*@__PURE__*/ requireRawShaderMaterial();
 
 var ShaderMaterial = {};
 
@@ -12580,7 +12580,7 @@ var hasRequiredShaderMaterial;
 function requireShaderMaterial () {
 	if (hasRequiredShaderMaterial) return ShaderMaterial;
 	hasRequiredShaderMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -12659,7 +12659,7 @@ function requireShaderMaterial () {
 	return ShaderMaterial;
 }
 
-var ShaderMaterialExports = requireShaderMaterial();
+var ShaderMaterialExports = /*@__PURE__*/ requireShaderMaterial();
 
 var ShadowMaterial = {};
 
@@ -12678,7 +12678,7 @@ var hasRequiredShadowMaterial;
 function requireShadowMaterial () {
 	if (hasRequiredShadowMaterial) return ShadowMaterial;
 	hasRequiredShadowMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -12744,7 +12744,7 @@ function requireShadowMaterial () {
 	return ShadowMaterial;
 }
 
-var ShadowMaterialExports = requireShadowMaterial();
+var ShadowMaterialExports = /*@__PURE__*/ requireShadowMaterial();
 
 var SpriteMaterial = {};
 
@@ -12763,7 +12763,7 @@ var hasRequiredSpriteMaterial;
 function requireSpriteMaterial () {
 	if (hasRequiredSpriteMaterial) return SpriteMaterial;
 	hasRequiredSpriteMaterial = 1;
-	const { Material } = requireMaterial();
+	const { Material } = /*@__PURE__*/ requireMaterial();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -12831,7 +12831,7 @@ function requireSpriteMaterial () {
 	return SpriteMaterial;
 }
 
-var SpriteMaterialExports = requireSpriteMaterial();
+var SpriteMaterialExports = /*@__PURE__*/ requireSpriteMaterial();
 
 var Box2 = {};
 
@@ -12885,7 +12885,7 @@ function requireBox2 () {
 	return Box2;
 }
 
-var Box2Exports = requireBox2();
+var Box2Exports = /*@__PURE__*/ requireBox2();
 
 var Box3 = {};
 
@@ -12939,7 +12939,7 @@ function requireBox3 () {
 	return Box3;
 }
 
-var Box3Exports = requireBox3();
+var Box3Exports = /*@__PURE__*/ requireBox3();
 
 var Line3 = {};
 
@@ -12993,7 +12993,7 @@ function requireLine3 () {
 	return Line3;
 }
 
-var Line3Exports = requireLine3();
+var Line3Exports = /*@__PURE__*/ requireLine3();
 
 var Plane = {};
 
@@ -13047,7 +13047,7 @@ function requirePlane () {
 	return Plane;
 }
 
-var PlaneExports = requirePlane();
+var PlaneExports = /*@__PURE__*/ requirePlane();
 
 var Ray = {};
 
@@ -13101,7 +13101,7 @@ function requireRay () {
 	return Ray;
 }
 
-var RayExports = requireRay();
+var RayExports = /*@__PURE__*/ requireRay();
 
 var Sphere = {};
 
@@ -13155,7 +13155,7 @@ function requireSphere () {
 	return Sphere;
 }
 
-var SphereExports = requireSphere();
+var SphereExports = /*@__PURE__*/ requireSphere();
 
 var Spherical = {};
 
@@ -13208,7 +13208,7 @@ function requireSpherical () {
 	return Spherical;
 }
 
-var SphericalExports = requireSpherical();
+var SphericalExports = /*@__PURE__*/ requireSpherical();
 
 var Triangle = {};
 
@@ -13263,7 +13263,7 @@ function requireTriangle () {
 	return Triangle;
 }
 
-var TriangleExports = requireTriangle();
+var TriangleExports = /*@__PURE__*/ requireTriangle();
 
 var Bone = {};
 
@@ -13341,7 +13341,7 @@ function requireBone () {
 	return Bone;
 }
 
-var BoneExports = requireBone();
+var BoneExports = /*@__PURE__*/ requireBone();
 
 /**
  * @module Schemas/Objects/Group
@@ -13485,7 +13485,7 @@ function requireImmediateRenderObject () {
 	return ImmediateRenderObject;
 }
 
-var ImmediateRenderObjectExports = requireImmediateRenderObject();
+var ImmediateRenderObjectExports = /*@__PURE__*/ requireImmediateRenderObject();
 
 var Lensflare = {};
 
@@ -13584,7 +13584,7 @@ function requireLensflare () {
 	return Lensflare;
 }
 
-var LensflareExports = requireLensflare();
+var LensflareExports = /*@__PURE__*/ requireLensflare();
 
 var Line = {};
 
@@ -13676,7 +13676,7 @@ function requireLine () {
 	return Line;
 }
 
-var LineExports = requireLine();
+var LineExports = /*@__PURE__*/ requireLine();
 
 var LineLoop = {};
 
@@ -13768,7 +13768,7 @@ function requireLineLoop () {
 	return LineLoop;
 }
 
-var LineLoopExports = requireLineLoop();
+var LineLoopExports = /*@__PURE__*/ requireLineLoop();
 
 var LineSegments = {};
 
@@ -13860,7 +13860,7 @@ function requireLineSegments () {
 	return LineSegments;
 }
 
-var LineSegmentsExports = requireLineSegments();
+var LineSegmentsExports = /*@__PURE__*/ requireLineSegments();
 
 var LOD = {};
 
@@ -13942,7 +13942,7 @@ function requireLOD () {
 	return LOD;
 }
 
-var LODExports = requireLOD();
+var LODExports = /*@__PURE__*/ requireLOD();
 
 var Mesh = {};
 
@@ -14034,7 +14034,7 @@ function requireMesh () {
 	return Mesh;
 }
 
-var MeshExports = requireMesh();
+var MeshExports = /*@__PURE__*/ requireMesh();
 
 var Points = {};
 
@@ -14126,7 +14126,7 @@ function requirePoints () {
 	return Points;
 }
 
-var PointsExports = requirePoints();
+var PointsExports = /*@__PURE__*/ requirePoints();
 
 var Skeleton = {};
 
@@ -14209,7 +14209,7 @@ function requireSkeleton () {
 	return Skeleton;
 }
 
-var SkeletonExports = requireSkeleton();
+var SkeletonExports = /*@__PURE__*/ requireSkeleton();
 
 var SkinnedMesh = {};
 
@@ -14308,7 +14308,7 @@ function requireSkinnedMesh () {
 	return SkinnedMesh;
 }
 
-var SkinnedMeshExports = requireSkinnedMesh();
+var SkinnedMeshExports = /*@__PURE__*/ requireSkinnedMesh();
 
 var Sprite = {};
 
@@ -14395,7 +14395,7 @@ function requireSprite () {
 	return Sprite;
 }
 
-var SpriteExports = requireSprite();
+var SpriteExports = /*@__PURE__*/ requireSprite();
 
 var Fog = {};
 
@@ -14461,7 +14461,7 @@ function requireFog () {
 	return Fog;
 }
 
-var FogExports = requireFog();
+var FogExports = /*@__PURE__*/ requireFog();
 
 var Scene = {};
 
@@ -14482,7 +14482,7 @@ function requireScene () {
 	if (hasRequiredScene) return Scene;
 	hasRequiredScene = 1;
 	const { Object3D } = require$$0$2;
-	const { Fog }      = requireFog();
+	const { Fog }      = /*@__PURE__*/ requireFog();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -14549,7 +14549,7 @@ function requireScene () {
 	return Scene;
 }
 
-var SceneExports = requireScene();
+var SceneExports = /*@__PURE__*/ requireScene();
 
 var CanvasTexture = {};
 
@@ -14674,7 +14674,7 @@ var hasRequiredCanvasTexture;
 function requireCanvasTexture () {
 	if (hasRequiredCanvasTexture) return CanvasTexture;
 	hasRequiredCanvasTexture = 1;
-	const { Texture } = requireTexture();
+	const { Texture } = /*@__PURE__*/ requireTexture();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -14735,7 +14735,7 @@ function requireCanvasTexture () {
 	return CanvasTexture;
 }
 
-var CanvasTextureExports = requireCanvasTexture();
+var CanvasTextureExports = /*@__PURE__*/ requireCanvasTexture();
 
 var CompressedTexture = {};
 
@@ -14754,7 +14754,7 @@ var hasRequiredCompressedTexture;
 function requireCompressedTexture () {
 	if (hasRequiredCompressedTexture) return CompressedTexture;
 	hasRequiredCompressedTexture = 1;
-	const { Texture } = requireTexture();
+	const { Texture } = /*@__PURE__*/ requireTexture();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -14813,7 +14813,7 @@ function requireCompressedTexture () {
 	return CompressedTexture;
 }
 
-var CompressedTextureExports = requireCompressedTexture();
+var CompressedTextureExports = /*@__PURE__*/ requireCompressedTexture();
 
 var CubeTexture = {};
 
@@ -14832,7 +14832,7 @@ var hasRequiredCubeTexture;
 function requireCubeTexture () {
 	if (hasRequiredCubeTexture) return CubeTexture;
 	hasRequiredCubeTexture = 1;
-	const { Texture } = requireTexture();
+	const { Texture } = /*@__PURE__*/ requireTexture();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -14891,7 +14891,7 @@ function requireCubeTexture () {
 	return CubeTexture;
 }
 
-var CubeTextureExports = requireCubeTexture();
+var CubeTextureExports = /*@__PURE__*/ requireCubeTexture();
 
 var DataTexture = {};
 
@@ -14910,7 +14910,7 @@ var hasRequiredDataTexture;
 function requireDataTexture () {
 	if (hasRequiredDataTexture) return DataTexture;
 	hasRequiredDataTexture = 1;
-	const { Texture } = requireTexture();
+	const { Texture } = /*@__PURE__*/ requireTexture();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -14969,7 +14969,7 @@ function requireDataTexture () {
 	return DataTexture;
 }
 
-var DataTextureExports = requireDataTexture();
+var DataTextureExports = /*@__PURE__*/ requireDataTexture();
 
 var DepthTexture = {};
 
@@ -14988,7 +14988,7 @@ var hasRequiredDepthTexture;
 function requireDepthTexture () {
 	if (hasRequiredDepthTexture) return DepthTexture;
 	hasRequiredDepthTexture = 1;
-	const { Texture } = requireTexture();
+	const { Texture } = /*@__PURE__*/ requireTexture();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -15047,9 +15047,9 @@ function requireDepthTexture () {
 	return DepthTexture;
 }
 
-var DepthTextureExports = requireDepthTexture();
+var DepthTextureExports = /*@__PURE__*/ requireDepthTexture();
 
-var TextureExports = requireTexture();
+var TextureExports = /*@__PURE__*/ requireTexture();
 
 var VideoTexture = {};
 
@@ -15068,7 +15068,7 @@ var hasRequiredVideoTexture;
 function requireVideoTexture () {
 	if (hasRequiredVideoTexture) return VideoTexture;
 	hasRequiredVideoTexture = 1;
-	const { Texture } = requireTexture();
+	const { Texture } = /*@__PURE__*/ requireTexture();
 
 	let _schema = undefined;
 	let _model  = undefined;
@@ -15127,7 +15127,7 @@ function requireVideoTexture () {
 	return VideoTexture;
 }
 
-var VideoTextureExports = requireVideoTexture();
+var VideoTextureExports = /*@__PURE__*/ requireVideoTexture();
 
 /**
  * @module Types/Color
@@ -15924,7 +15924,7 @@ function Vector4Type( Mongoose ) {
 
 function registerPlugin( parameters ) {
 
-    return new TMongoDBPlugin( parameters )
+    return new MongoDBPlugin( parameters )
         .addType( ColorType )
         .addType( EulerType )
         .addType( Matrix3Type )
@@ -16136,11 +16136,11 @@ function registerPlugin( parameters ) {
                 }
             }
         } )
-        .addController( TMongooseController )
+        .addController( MongooseController )
         .addDescriptor( {
             route:      '/curves',
             controller: {
-                name:    'TMongooseController',
+                name:    'MongooseController',
                 options: {
                     schemaName: 'Curves'
                 },
@@ -16167,7 +16167,7 @@ function registerPlugin( parameters ) {
         .addDescriptor( {
             route:      '/geometries',
             controller: {
-                name:    'TMongooseController',
+                name:    'MongooseController',
                 options: {
                     schemaName: 'Geometries'
                 },
@@ -16194,7 +16194,7 @@ function registerPlugin( parameters ) {
         .addDescriptor( {
             route:      '/materials',
             controller: {
-                name:    'TMongooseController',
+                name:    'MongooseController',
                 options: {
                     schemaName: 'Materials'
                 },
@@ -16221,7 +16221,7 @@ function registerPlugin( parameters ) {
         .addDescriptor( {
             route:      '/textures',
             controller: {
-                name:    'TMongooseController',
+                name:    'MongooseController',
                 options: {
                     schemaName: 'Textures'
                 },
@@ -16245,11 +16245,11 @@ function registerPlugin( parameters ) {
                 }
             }
         } )
-        .addController( TAbstractConverterManager )
+        .addController( AbstractConverterManager )
         .addDescriptor( {
             route:      '/uploads',
             controller: {
-                name:    'TAbstractConverterManager',
+                name:    'AbstractConverterManager',
                 options: {
                     useNext:    true,
                     converters: {
@@ -16314,7 +16314,7 @@ function registerPlugin( parameters ) {
 
 /*
  export default ( parameters ) => {
- return new TMongoDBPlugin( parameters )
+ return new MongoDBPlugin( parameters )
  .addType( ColorType )
  .addType( EulerType )
  .addType( Matrix3Type )
@@ -16526,11 +16526,11 @@ function registerPlugin( parameters ) {
  }
  }
  } )
- .addController( TMongooseController )
+ .addController( MongooseController )
  .addDescriptor( {
  route:      '/curves',
  controller: {
- name:    'TMongooseController',
+ name:    'MongooseController',
  options: {
  schemaName: 'Curves'
  },
@@ -16557,7 +16557,7 @@ function registerPlugin( parameters ) {
  .addDescriptor( {
  route:      '/geometries',
  controller: {
- name:    'TMongooseController',
+ name:    'MongooseController',
  options: {
  schemaName: 'Geometries'
  },
@@ -16584,7 +16584,7 @@ function registerPlugin( parameters ) {
  .addDescriptor( {
  route:      '/materials',
  controller: {
- name:    'TMongooseController',
+ name:    'MongooseController',
  options: {
  schemaName: 'Materials'
  },
@@ -16611,7 +16611,7 @@ function registerPlugin( parameters ) {
  .addDescriptor( {
  route:      '/textures',
  controller: {
- name:    'TMongooseController',
+ name:    'MongooseController',
  options: {
  schemaName: 'Textures'
  },
@@ -16635,11 +16635,11 @@ function registerPlugin( parameters ) {
  }
  }
  } )
- .addController( TAbstractConverterManager )
+ .addController( AbstractConverterManager )
  .addDescriptor( {
  route:      '/uploads',
  controller: {
- name:    'TAbstractConverterManager',
+ name:    'AbstractConverterManager',
  options: {
  useNext:    true,
  converters: {
@@ -20018,7 +20018,7 @@ class LASLoader {
         this.manager = manager;
         this.logger  = logger;
 
-        this._reader         = new TBinaryReader();
+        this._reader         = new BinaryReader();
         this._fullVersion    = '';
         this._boundingBox    = new Box3$1();
         this._points         = [];
@@ -26118,7 +26118,7 @@ class ClippingControls extends Object3D$2 {
  */
 
 
-class CurvesManager extends TDataBaseManager {
+class CurvesManager extends DatabaseManager {
 
     constructor( parameters = {} ) {
 
@@ -26245,7 +26245,7 @@ class CurvesManager extends TDataBaseManager {
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  *
- * @requires {@link TDataBaseManager}
+ * @requires {@link DatabaseManager}
  * @requires '../../../node_modules/three/src/core/Geometry'
  * @requires { BufferGeometry } from 'three'
  * @requires '../../../node_modules/three/src/core/BufferAttribute'
@@ -26270,7 +26270,7 @@ const ArrayType = /*#__PURE__*/toEnum( {
  * @classdesc Todo...
  * @example Todo...
  */
-class GeometriesManager extends TDataBaseManager {
+class GeometriesManager extends DatabaseManager {
 
     /**
      *
@@ -26976,7 +26976,7 @@ class GeometriesManager extends TDataBaseManager {
  * @classdesc Todo...
  * @example Todo...
  */
-class TexturesManager extends TDataBaseManager {
+class TexturesManager extends DatabaseManager {
 
     constructor( parameters = {} ) {
 
@@ -27045,7 +27045,7 @@ class TexturesManager extends TDataBaseManager {
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  *
- * @requires TDataBaseManager
+ * @requires DatabaseManager
  *
  */
 
@@ -27058,7 +27058,7 @@ const DEFAULT_IMAGE = /*#__PURE__*/new ImageLoader().load(
  * @classdesc Todo...
  * @example Todo...
  */
-class MaterialsManager extends TDataBaseManager {
+class MaterialsManager extends DatabaseManager {
 
     /**
      *
@@ -27863,7 +27863,7 @@ class MaterialsManager extends TDataBaseManager {
  * @classdesc Todo...
  * @example Todo...
  */
-class ObjectsManager extends TDataBaseManager {
+class ObjectsManager extends DatabaseManager {
 
     /**
      *

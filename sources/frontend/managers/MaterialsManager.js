@@ -4,13 +4,13 @@
  * @author [Tristan Valcke]{@link https://github.com/Itee}
  * @license [BSD-3-Clause]{@link https://opensource.org/licenses/BSD-3-Clause}
  *
- * @requires TDataBaseManager
+ * @requires DatabaseManager
  *
  */
 
 /* eslint-env browser */
 
-import { TDataBaseManager } from '@itee/client'
+import { DatabaseManager } from '@itee/client'
 import {
     isBlankString,
     isDefined,
@@ -55,7 +55,7 @@ const DEFAULT_IMAGE = /*#__PURE__*/new ImageLoader().load(
  * @classdesc Todo...
  * @example Todo...
  */
-class MaterialsManager extends TDataBaseManager {
+class MaterialsManager extends DatabaseManager {
 
     /**
      *
