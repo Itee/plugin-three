@@ -32,6 +32,9 @@ jobs:
         run: npm run lint
       - name: Tests
         run: npm run tests:run
+      - name: Coverage (report-only)
+        continue-on-error: true
+        run: npm run tests:coverage
 
   publish:
     needs: build
