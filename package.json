@@ -82,7 +82,8 @@
     "three-full": "^28.0.2"
   },
   "devDependencies": {
-    "@itee/tasks": "^1.4.6"
+    "@itee/tasks": "^1.4.6",
+    "chai": "^6.3.0"
   },
   "overrides": {
     "semantic-release-gitmoji": {
