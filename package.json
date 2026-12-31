@@ -35,7 +35,6 @@
     "CHANGELOG.md"
   ],
   "homepage": "https://github.com/Itee/plugin-three#readme",
-  "man": "./docs/index.html",
   "bugs": {
     "url": "https://github.com/Itee/plugin-three/issues"
   },

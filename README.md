@@ -5,11 +5,11 @@
 <br>
 
 <p align="center">
-    <a href="https://www.npmjs.com/package/itee-plugin-three" target="_blank" rel="noopener noreferrer">
-        <img src="https://img.shields.io/npm/v/itee-plugin-three" alt="Current package version">
+    <a href="https://www.npmjs.com/package/@itee/plugin-three" target="_blank" rel="noopener noreferrer">
+        <img src="https://img.shields.io/npm/v/@itee/plugin-three" alt="Current package version">
     </a>
-    <a href="https://github.com/Itee/itee-plugin-three" target="_blank" rel="noopener noreferrer">
-        <img src="https://github.com/Itee/itee-plugin-three/actions/workflows/node.js.yml/badge.svg" alt="Itee-Plugin-Three CI">
+    <a href="https://github.com/Itee/plugin-three" target="_blank" rel="noopener noreferrer">
+        <img src="https://github.com/Itee/plugin-three/actions/workflows/node.js.yml/badge.svg" alt="Itee-Plugin-Three CI">
     </a>
     <a href="https://github.com/semantic-release/semantic-release" target="_blank" rel="noopener noreferrer">
         <img src="https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg" alt="Build status">
@@ -21,11 +21,11 @@
 
 From npm:
 
-    npm install itee-plugin-three
+    npm install @itee/plugin-three
 
 If you want to build the repository from source follow these instructions:
 
-    git clone https://github.com/Itee/itee-plugin-three.git
+    git clone https://github.com/Itee/plugin-three.git
     npm install
     npm run build
         
@@ -40,7 +40,7 @@ In case you have clone the repository you could also auto-generate the library d
 
 then you will be able to use like this:
 
-    import { TPluginThree } from 'itee-plugin-three'
+    import { registerPlugin } from '@itee/plugin-three'
     
     class MyAwesomePlugin extend TPluginThree {
         //...
